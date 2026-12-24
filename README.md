@@ -23,6 +23,11 @@ npm start          # API di http://localhost:3000/v1/home
 
 ## Aplikasi Android
 
+**[Download APK OtakuClone v1.0](https://github.com/Tjandraaaa/otaquclone/releases/download/v1.0/otakuclone.apk)**
+
+Halaman rilis: https://github.com/Tjandraaaa/otaquclone/releases/tag/v1.0
+
+
 Folder `android/` berisi aplikasi Android ringan yang membuka website
 hosting (https://vipp-tv5.vercel.app) full screen di WebView, jadi
 tampilannya sama persis dengan website-nya. Hosting tetap di Vercel;
