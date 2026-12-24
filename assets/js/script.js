@@ -205,7 +205,7 @@ var getAnime = {
  <div class="divider"></div>`;
     document.querySelector("main").innerHTML += `<aside><section class="flex flex-col gap-3 px-4" style="animation: fadeInUp .4s ease-in">
     <h3 class="text-xl font-bold">Rekomendasi Anime Lainnya</h3>
-    ${anime.data.recommendations.map((i) => '<a href="/anime/?slug='+i.slug+'" title="'+i.title+'" class="rounded-box overflow-hidden bg-base-100 flex flex-row items-center h-32 hover:bg-primary hover:text-primary-content transition duration-150 ease-in-out"><img src="'+i.poster+'" onerror="this.onerror=null;this.src='/assets/images/noImage.jpg'" class="h-32" alt="'+i.title+'" title="'+i.title+'"><figcaption class="text-lg font-medium p-4 line-clamp-3">'+i.title+'</figcaption></figure></a>').join("")}
+    ${anime.data.recommendations.map((i) => '<a href="/anime/?slug='+i.slug+'" title="'+i.title+'" class="rounded-box overflow-hidden bg-base-100 flex flex-row items-center h-32 hover:bg-primary hover:text-primary-content transition duration-150 ease-in-out"><img src="'+i.poster+'" onerror="this.onerror=null;this.src=\'/assets/images/noImage.jpg\'" class="h-32" alt="'+i.title+'" title="'+i.title+'"><figcaption class="text-lg font-medium p-4 line-clamp-3">'+i.title+'</figcaption></figure></a>').join("")}
     </section></aside>`;
    } else {
     //
@@ -315,7 +315,7 @@ var getAnime = {
     document.querySelector(".collapse input").checked = true;
     aside.innerHTML += `<section class="flex flex-col gap-3" style="animation: fadeInUp .4s ease-in">
     <h4 class="text-xl font-bold ">Rekomendasi Anime Lainnya</h4>
-    ${j.data.recommendations.map((i) => '<a href="/anime/?slug='+i.slug+'" title="'+i.title+'" class="rounded-box overflow-hidden bg-base-100 flex flex-row items-center h-32 hover:bg-primary hover:text-primary-content transition duration-150 ease-in-out"><img src="'+i.poster+'" onerror="this.onerror=null;this.src='/assets/images/noImage.jpg'" class="h-32" alt="'+i.title+'" title="'+i.title+'"><figcaption class="text-lg font-medium p-4 line-clamp-3">'+i.title+'</figcaption></figure></a>').join("")}
+    ${j.data.recommendations.map((i) => '<a href="/anime/?slug='+i.slug+'" title="'+i.title+'" class="rounded-box overflow-hidden bg-base-100 flex flex-row items-center h-32 hover:bg-primary hover:text-primary-content transition duration-150 ease-in-out"><img src="'+i.poster+'" onerror="this.onerror=null;this.src=\'/assets/images/noImage.jpg\'" class="h-32" alt="'+i.title+'" title="'+i.title+'"><figcaption class="text-lg font-medium p-4 line-clamp-3">'+i.title+'</figcaption></figure></a>').join("")}
     </section>`;
    } else {
     throw new Error()
