@@ -1,0 +1,25 @@
+name: Release Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Publish v1.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="Aplikasi Android OtakuClone v1.0. Membuka website hosting https://vipp-tv5.vercel.app full screen di WebView, jadi tampilannya sama persis dengan website-nya. Tombol back mengikuti riwayat halaman, video bisa fullscreen, ada indikator loading, dan layar coba lagi saat offline. Download otakuclone.apk di bawah, lalu install di Android 7 ke atas."
+          if gh release view v1.0 >/dev/null 2>&1; then
+            gh release upload v1.0 android/release/otakuclone.apk --clobber
+            gh release edit v1.0 --title "OtakuClone v1.0" --notes "$notes"
+          else
+            gh release create v1.0 android/release/otakuclone.apk --title "OtakuClone v1.0" --notes "$notes"
+          fi
