@@ -11,11 +11,20 @@ import { BASEURL } from './src/config.js';
 const app = express();
 
 app.use(cors());
-// Vercel meneruskan /v1/* ke function ini sebagai /api/v1/*;
-// potong prefix /api supaya router scraper melihat path aslinya.
+// Vercel meneruskan /v1/* ke function ini lewat query __path;
+// kembalikan path aslinya supaya router scraper cocok.
 app.use((req, _res, next) => {
-  if (req.url === '/api') req.url = '/';
-  else if (req.url.startsWith('/api/')) req.url = req.url.slice(4);
+  const parsed = new URL(req.url, 'http://localhost');
+  const forwarded = parsed.searchParams.get('__path');
+  if (forwarded) {
+    parsed.searchParams.delete('__path');
+    const query = parsed.searchParams.toString();
+    req.url = forwarded + (query ? `?${query}` : '');
+  } else if (req.url === '/api') {
+    req.url = '/';
+  } else if (req.url.startsWith('/api/')) {
+    req.url = req.url.slice(4);
+  }
   next();
 });
 

@@ -5,7 +5,7 @@ Anime streaming website made with otakudesu api/scraper
 
 Website dan scraper API berjalan di deployment Vercel yang sama:
 halaman statis di root, scraper sebagai serverless function di
-`api/[...path].ts` (kode scraper di `server/`, dari repo
+`api/index.ts` (kode scraper di `server/`, dari repo
 [Tjandraaaa/otaqu-scraper](https://github.com/Tjandraaaa/otaqu-scraper)).
 Frontend memanggil API lewat domain sendiri, misalnya `GET /v1/home`,
 jadi tidak ada host API terpisah yang perlu dirawat.
